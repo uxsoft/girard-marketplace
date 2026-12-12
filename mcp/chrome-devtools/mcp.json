@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schema/mcp.schema.json",
+  "name": "Chrome DevTools",
+  "description": "Debug pages in Chrome: performance traces, network requests, console messages and automation.",
+  "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "kind": "stdio",
+  "command": "npx",
+  "args": [
+    "-y",
+    "chrome-devtools-mcp@latest",
+    "--isolated",
+    "--no-usage-statistics",
+    "--no-performance-crux"
+  ]
+}
