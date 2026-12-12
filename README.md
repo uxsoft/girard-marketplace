@@ -14,6 +14,7 @@ open the tab, so a server merged here shows up without a Girard release.
 | <img src="mcp/github/icon.svg" width="20"> | [GitHub](mcp/github) | Remote | Personal access token |
 | <img src="mcp/context7/icon.svg" width="20"> | [Context7](mcp/context7) | Remote | Optional API key |
 | <img src="mcp/playwright/icon.svg" width="20"> | [Playwright](mcp/playwright) | Local | Node.js |
+| <img src="mcp/chrome-devtools/icon.svg" width="20"> | [Chrome DevTools](mcp/chrome-devtools) | Local | Node.js, Chrome |
 | <img src="mcp/sequential-thinking/icon.svg" width="20"> | [Sequential Thinking](mcp/sequential-thinking) | Local | Node.js |
 | <img src="mcp/atlassian/icon.svg" width="20"> | [Atlassian](mcp/atlassian) | Remote | OAuth sign-in |
 | <img src="mcp/linear/icon.svg" width="20"> | [Linear](mcp/linear) | Remote | OAuth sign-in |
