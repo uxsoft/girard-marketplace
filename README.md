@@ -1,10 +1,11 @@
 # Girard Marketplace
 
-Ready-made [MCP](https://modelcontextprotocol.io) server setups and agent CLI plugins for
-[Girard](https://github.com/uxsoft/girard). Girard's **Settings → Marketplace** tab lists every entry
+Ready-made [MCP](https://modelcontextprotocol.io) server setups, agent CLI plugins and Agent Skills
+for [Girard](https://github.com/uxsoft/girard). Girard's **Settings → Marketplace** tab lists every entry
 here. Click **Add** on a server, fill in any keys it asks for, and the server is given to Claude Code,
 Codex and Copilot CLI in your next session. Click **Add** on a plugin, pick the CLIs, and Girard
-installs it with each one's own plugin manager.
+installs it with each one's own plugin manager. Click **Add** on a skill and Girard copies it into
+its global skills at the latest release, then offers **Update** when a newer one is published.
 
 Girard keeps a shallow clone of this repository in `~/.girard/marketplace` and updates it when you
 open the tab, so an entry merged here shows up without a Girard release.
@@ -37,6 +38,12 @@ open the tab, so an entry merged here shows up without a Girard release.
 | | Plugin | CLIs | Needs |
 |---|---|---|---|
 | <img src="plugins/unreal-engine/icon.svg" width="20"> | [Unreal Engine](plugins/unreal-engine) | Claude Code | Unreal Editor with its MCP server |
+
+## Skills
+
+| | Skills | Follows | Needs |
+|---|---|---|---|
+| <img src="skills/archify/icon.svg" width="20"> | [Archify](skills/archify) | Releases | Node.js |
 
 ## Adding a server
 
@@ -121,6 +128,46 @@ plugins/<id>/
 | `harnesses` | The CLIs it supports: `claude-code`, `codex`, `copilot-cli`. Girard's own harness takes Claude Code plugins. |
 | `requires` | Commands it needs on `PATH`. |
 | `notes` | Per CLI, what to do after installing it. |
+
+## Adding a skill
+
+Each skill entry is a folder under `skills/`, with the same id rules, `icon.svg` and `README.md` as a
+server. It names Agent Skills in a Git repository: folders that each hold a
+`SKILL.md`. Girard copies them into its global skills, where every agent in Girard finds them, and
+records the version. They stay on the computer that installed them and don't sync with the user's
+skills remote.
+
+```
+skills/<id>/
+  skill.json   where the skills come from and which version to follow
+  icon.svg
+  README.md    what the skills do and what they need
+```
+
+`skill.json` follows [`schema/skill.schema.json`](schema/skill.schema.json):
+
+```json
+{
+  "$schema": "../../schema/skill.schema.json",
+  "name": "Archify",
+  "description": "Turn ideas, docs or codebases into validated interactive HTML diagrams and one-page explainers.",
+  "homepage": "https://github.com/tt-a1i/archify",
+  "source": "https://github.com/tt-a1i/archify.git",
+  "track": "releases",
+  "skills": [{ "path": "archify" }, { "path": "archify-pr" }],
+  "requires": ["node"]
+}
+```
+
+| Field | |
+|---|---|
+| `name`, `description`, `homepage` | As for servers. |
+| `source` | The repository: `owner/repo` on GitHub, or a Git URL. |
+| `track` | `releases` (the default) installs the highest semver tag, such as `v3.4.0`, skipping pre-releases like `v4.0.0-rc.1`; a higher tag is offered as an update. `branch` follows the latest commit of `ref`. Prefer releases: users then see an update only when the authors publish one. |
+| `ref` | With `"track": "branch"`, the branch. Defaults to the repository's default branch. |
+| `skills` | The skill folders, each `{path, name?}`. `path` is relative to the repository's root; `name` is the global skill's name and defaults to the folder's. |
+| `requires` | Commands the skills need on `PATH`. |
+| `notes_url` | Release notes, with `{version}` for the tag. GitHub sources link their release page without it. |
 
 ## Checking
 
