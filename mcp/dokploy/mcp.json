@@ -1,0 +1,22 @@
+{
+  "$schema": "../../schema/mcp.schema.json",
+  "name": "Dokploy",
+  "description": "Projects, applications, databases, domains and deployments on a self-hosted Dokploy server.",
+  "homepage": "https://github.com/Dokploy/mcp",
+  "kind": "stdio",
+  "command": "npx",
+  "args": ["-y", "@dokploy/mcp"],
+  "secrets": [
+    {
+      "name": "DOKPLOY_URL",
+      "label": "Server URL",
+      "description": "Your Dokploy server's address, such as https://dokploy.example.com."
+    },
+    {
+      "name": "DOKPLOY_API_KEY",
+      "label": "API key",
+      "description": "An API key from your Dokploy profile. The agents get the access its user has.",
+      "link": "https://docs.dokploy.com/docs/api"
+    }
+  ]
+}

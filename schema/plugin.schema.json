@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/uxsoft/girard-marketplace/schema/plugin.schema.json",
+  "title": "Girard marketplace plugin",
+  "description": "One agent CLI plugin in the Girard marketplace: plugins/<id>/plugin.json. The folder name is its id. Girard installs it with each CLI's own plugin manager.",
+  "type": "object",
+  "required": ["name", "description", "source", "harnesses"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "name": { "type": "string", "minLength": 1, "description": "Display name." },
+    "description": { "type": "string", "minLength": 1, "description": "One sentence on what it gives the agents." },
+    "homepage": { "type": "string", "format": "uri", "description": "Where to read more." },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The plugin marketplace each CLI adds: owner/repo on GitHub, or a Git URL."
+    },
+    "marketplace": {
+      "type": "string",
+      "description": "The marketplace's name in the source. Defaults to the folder name."
+    },
+    "plugin": {
+      "type": "string",
+      "description": "The plugin's name in that marketplace. Defaults to the folder name."
+    },
+    "harnesses": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["claude-code", "codex", "copilot-cli"] },
+      "description": "The CLIs it supports. Girard's own harness takes Claude Code plugins."
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Commands it needs on PATH."
+    },
+    "notes": {
+      "type": "object",
+      "propertyNames": { "enum": ["claude-code", "codex", "copilot-cli"] },
+      "additionalProperties": { "type": "string" },
+      "description": "What to do after installing it, per CLI."
+    }
+  },
+  "additionalProperties": false
+}

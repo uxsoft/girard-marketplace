@@ -1,11 +1,13 @@
 # Girard Marketplace
 
-Ready-made [MCP](https://modelcontextprotocol.io) server setups for [Girard](https://github.com/uxsoft/girard).
-Girard's **Settings → Marketplace** tab lists every server here. Click **Add**, fill in any keys it
-asks for, and the server is given to Claude Code, Codex and Copilot CLI in your next session.
+Ready-made [MCP](https://modelcontextprotocol.io) server setups and agent CLI plugins for
+[Girard](https://github.com/uxsoft/girard). Girard's **Settings → Marketplace** tab lists every entry
+here. Click **Add** on a server, fill in any keys it asks for, and the server is given to Claude Code,
+Codex and Copilot CLI in your next session. Click **Add** on a plugin, pick the CLIs, and Girard
+installs it with each one's own plugin manager.
 
 Girard keeps a shallow clone of this repository in `~/.girard/marketplace` and updates it when you
-open the tab, so a server merged here shows up without a Girard release.
+open the tab, so an entry merged here shows up without a Girard release.
 
 ## Servers
 
@@ -28,6 +30,13 @@ open the tab, so a server merged here shows up without a Girard release.
 | <img src="mcp/sqlite/icon.svg" width="20"> | [SQLite](mcp/sqlite) | Local | uv, database path |
 | <img src="mcp/supabase/icon.svg" width="20"> | [Supabase](mcp/supabase) | Remote | OAuth sign-in |
 | <img src="mcp/stripe/icon.svg" width="20"> | [Stripe](mcp/stripe) | Remote | OAuth sign-in |
+| <img src="mcp/dokploy/icon.svg" width="20"> | [Dokploy](mcp/dokploy) | Local | Node.js, server URL, API key |
+
+## Plugins
+
+| | Plugin | CLIs | Needs |
+|---|---|---|---|
+| <img src="plugins/unreal-engine/icon.svg" width="20"> | [Unreal Engine](plugins/unreal-engine) | Claude Code | Unreal Editor with its MCP server |
 
 ## Adding a server
 
@@ -72,6 +81,48 @@ mcp/<id>/
 | `oauth_client_name` | `http` only: the client name Girard registers under, for servers that only accept known clients. |
 | `inputs` | Plain values asked for when adding, each `{id, label, description?, placeholder?}`. `{id}` in `args` or `url` is replaced with the value. |
 | `secrets` | Env vars (`stdio`) or headers (`http`), each `{name, label, description?, link?, prefix?, optional?}`. Girard stores them in the system keychain. `prefix` goes before what the user types, e.g. `"Bearer "`. An `optional` secret left empty is left out. |
+
+## Adding a plugin
+
+Each plugin is a folder under `plugins/`, with the same id rules, `icon.svg` and `README.md` as a
+server. Girard doesn't host the plugin: it points each CLI at a plugin marketplace that has it,
+running `<cli> plugin marketplace add <source>` and then `<cli> plugin install <plugin>@<marketplace>`.
+
+```
+plugins/<id>/
+  plugin.json   where the plugin comes from and which CLIs take it
+  icon.svg
+  README.md     what it adds, how to set it up after installing
+```
+
+`plugin.json` follows [`schema/plugin.schema.json`](schema/plugin.schema.json):
+
+```json
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "name": "Unreal Engine",
+  "description": "Drive Unreal Editor from Claude Code through the editor's MCP server.",
+  "homepage": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
+  "source": "anthropics/claude-plugins-official",
+  "marketplace": "claude-plugins-official",
+  "plugin": "unreal-engine-skills-for-claude-code",
+  "harnesses": ["claude-code"],
+  "requires": ["bash"],
+  "notes": { "claude-code": "Start the editor's MCP server, then …" }
+}
+```
+
+| Field | |
+|---|---|
+| `name`, `description`, `homepage` | As for servers. |
+| `source` | The plugin marketplace to add: `owner/repo` on GitHub, or a Git URL. |
+| `marketplace` | The marketplace's name in `source`. Defaults to the folder name. |
+| `plugin` | The plugin's name in that marketplace. Defaults to the folder name. |
+| `harnesses` | The CLIs it supports: `claude-code`, `codex`, `copilot-cli`. Girard's own harness takes Claude Code plugins. |
+| `requires` | Commands it needs on `PATH`. |
+| `notes` | Per CLI, what to do after installing it. |
+
+## Checking
 
 Check your entry with `python3 scripts/validate.py` before opening a pull request; CI runs it too.
 
