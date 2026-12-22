@@ -16,9 +16,10 @@ Girard keeps these in the system keychain.
 
 Needs Node.js 18+ (`npx`) and a running Dokploy server.
 
-The server exposes the whole Dokploy API, about 500 tools. To load fewer, edit the server under
-**Settings → MCP servers** and set the env var `DOKPLOY_TOOL_PRESET` to `minimal`, `core`, `deploy`,
-`databases` or `git`, or list the tags to load in `DOKPLOY_ENABLED_TAGS`.
+The server exposes the whole Dokploy API, about 600 tools, which can slow agents down. To load
+fewer, edit the server under **Settings → MCP servers** and set the env var `DOKPLOY_TOOL_PRESET`
+to `minimal`, `core`, `deploy`, `databases` or `git`, or list the tags to load in
+`DOKPLOY_ENABLED_TAGS`.
 
 `DOKPLOY_REDACT_ENV` is on by default, so env vars, compose files, passwords and tokens are hidden
 from API responses before they reach the agents. Set it to `false` only if they need the raw values.
