@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks every mcp/<id>/ and plugins/<id>/ entry the way Girard reads them.
+"""Checks every mcp/<id>/, plugins/<id>/ and skills/<id>/ entry the way Girard reads them.
 Standard library only.
 
 Usage: python3 scripts/validate.py [repo root]
@@ -18,6 +18,9 @@ KNOWN = {"$schema", "name", "description", "homepage", "kind", "command", "args"
 PLUGIN_KNOWN = {"$schema", "name", "description", "homepage", "source", "marketplace",
                 "plugin", "harnesses", "requires", "notes"}
 HARNESSES = {"claude-code", "codex", "copilot-cli"}
+SKILL_KNOWN = {"$schema", "name", "description", "homepage", "source", "track", "ref",
+               "skills", "requires", "notes_url"}
+SKILL_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,63}$")
 MAX_ICON = 256 * 1024
 
 
@@ -162,11 +165,66 @@ def check_plugin(folder: Path) -> list[str]:
     return errors + check_files(folder)
 
 
+def check_skill(folder: Path) -> list[str]:
+    errors = []
+    if not ID.match(folder.name):
+        errors.append("the folder name must be lowercase letters, digits and '-'")
+    try:
+        entry = json.loads((folder / "skill.json").read_text())
+    except FileNotFoundError:
+        return errors + ["skill.json is missing"]
+    except json.JSONDecodeError as e:
+        return errors + [f"skill.json is not valid JSON: {e}"]
+    if not isinstance(entry, dict):
+        return errors + ["skill.json must be an object"]
+
+    for key in entry.keys() - SKILL_KNOWN:
+        errors.append(f"unknown field {key!r}")
+    for key in ("name", "description", "source"):
+        if not isinstance(entry.get(key), str) or not entry[key].strip():
+            errors.append(f"{key!r} must be a non-empty string")
+    track = entry.get("track", "releases")
+    if track not in ("releases", "branch"):
+        errors.append("'track' must be 'releases' or 'branch'")
+    if "ref" in entry:
+        if track != "branch":
+            errors.append("'ref' is for \"track\": \"branch\" only")
+        elif not isinstance(entry["ref"], str) or not entry["ref"].strip():
+            errors.append("'ref' must be a branch name")
+    notes = entry.get("notes_url")
+    if notes is not None and (not isinstance(notes, str) or not re.match(r"^https?://", notes)):
+        errors.append("'notes_url' must be an http(s) URL")
+    requires = entry.get("requires", [])
+    if not isinstance(requires, list) or not all(isinstance(r, str) and r.strip() for r in requires):
+        errors.append("'requires' must be a list of command names")
+    skills = entry.get("skills")
+    if not isinstance(skills, list) or not skills:
+        errors.append("'skills' must list at least one skill folder")
+        skills = []
+    names = set()
+    for s in skills:
+        if not isinstance(s, dict) or set(s) - {"path", "name"}:
+            errors.append("each skill is {path, name?}")
+            continue
+        path = str(s.get("path", "")).strip().strip("/")
+        parts = path.split("/")
+        if not path or any(part in ("", ".", "..") for part in parts):
+            errors.append(f"skill path {path!r} must be a relative folder without '..'")
+            continue
+        name = s.get("name") or parts[-1]
+        if not isinstance(name, str) or not SKILL_NAME.match(name):
+            errors.append(f"skill name {name!r} must be lowercase letters, digits and '-' (up to 64)")
+        elif name in names:
+            errors.append(f"skill {name!r} is listed twice")
+        names.add(name)
+    return errors + check_files(folder)
+
+
 def main() -> int:
     root = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent)
     failed = 0
     counts = []
-    for top, checker in (("mcp", check), ("plugins", check_plugin)):
+    for top, checker in (("mcp", check), ("plugins", check_plugin), ("skills", check_skill)):
         path = root / top
         folders = sorted(p for p in path.iterdir() if p.is_dir()) if path.is_dir() else []
         for folder in folders:
@@ -174,7 +232,8 @@ def main() -> int:
                 print(f"{top}/{folder.name}: {error}")
                 failed += 1
         counts.append(len(folders))
-    print(f"{counts[0]} servers and {counts[1]} plugins checked, {failed} problem(s).")
+    print(f"{counts[0]} servers, {counts[1]} plugins and {counts[2]} skill entries checked, "
+          f"{failed} problem(s).")
     return 1 if failed else 0
 
 

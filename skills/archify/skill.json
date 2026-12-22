@@ -1,0 +1,13 @@
+{
+  "$schema": "../../schema/skill.schema.json",
+  "name": "Archify",
+  "description": "Turn ideas, docs or codebases into validated interactive HTML diagrams and one-page explainers.",
+  "homepage": "https://github.com/tt-a1i/archify",
+  "source": "https://github.com/tt-a1i/archify.git",
+  "track": "releases",
+  "skills": [
+    { "path": "archify" },
+    { "path": "archify-pr" }
+  ],
+  "requires": ["node"]
+}
