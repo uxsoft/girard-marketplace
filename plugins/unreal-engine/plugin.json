@@ -1,0 +1,14 @@
+{
+  "$schema": "../../schema/plugin.schema.json",
+  "name": "Unreal Engine",
+  "description": "Drive Unreal Editor from Claude Code: actors, Blueprints, materials, Niagara, Sequencer, widgets and more, through the editor's MCP server.",
+  "homepage": "https://github.com/EpicGames/unreal-engine-skills-for-claude-code-plugin",
+  "source": "anthropics/claude-plugins-official",
+  "marketplace": "claude-plugins-official",
+  "plugin": "unreal-engine-skills-for-claude-code",
+  "harnesses": ["claude-code"],
+  "requires": ["bash"],
+  "notes": {
+    "claude-code": "In Unreal Editor, enable the ModelContextProtocol and AllToolsets plugins, run ModelContextProtocol.StartServer in the console, then ModelContextProtocol.GenerateClientConfig ClaudeCode to write the project's .mcp.json."
+  }
+}
