@@ -32,6 +32,7 @@ open the tab, so an entry merged here shows up without a Girard release.
 | <img src="mcp/supabase/icon.svg" width="20"> | [Supabase](mcp/supabase) | Remote | OAuth sign-in |
 | <img src="mcp/stripe/icon.svg" width="20"> | [Stripe](mcp/stripe) | Remote | OAuth sign-in |
 | <img src="mcp/dokploy/icon.svg" width="20"> | [Dokploy](mcp/dokploy) | Local | Node.js, server URL, API key |
+| <img src="mcp/interactive-brokers/icon.svg" width="20"> | [Interactive Brokers](mcp/interactive-brokers) | Remote | OAuth sign-in |
 
 ## Plugins
 
