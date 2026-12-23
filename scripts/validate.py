@@ -14,7 +14,7 @@ ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 INPUT_ID = re.compile(r"^[a-z][a-z0-9_]*$")
 PLACEHOLDER = re.compile(r"\{([^{}]*)\}")
 KNOWN = {"$schema", "name", "description", "homepage", "kind", "command", "args", "url",
-         "oauth", "oauth_client_name", "inputs", "secrets"}
+         "oauth", "oauth_client_name", "inputs", "secrets", "instructions"}
 PLUGIN_KNOWN = {"$schema", "name", "description", "homepage", "source", "marketplace",
                 "plugin", "harnesses", "requires", "notes"}
 HARNESSES = {"claude-code", "codex", "copilot-cli"}
@@ -66,6 +66,10 @@ def check(folder: Path) -> list[str]:
         errors.append("'oauth' must be true or false")
     if entry.get("oauth_client_name") is not None and not entry.get("oauth"):
         errors.append("'oauth_client_name' needs 'oauth': true")
+    instructions = entry.get("instructions", "")
+    if "instructions" in entry and (not isinstance(instructions, str) or not instructions.strip()):
+        errors.append("'instructions' must be a non-empty string")
+        instructions = ""
 
     inputs = entry.get("inputs", [])
     input_ids = set()
@@ -79,7 +83,7 @@ def check(folder: Path) -> list[str]:
         if not isinstance(i, dict) or not str(i.get("label", "")).strip():
             errors.append(f"input {iid!r} needs a 'label'")
     used = set(PLACEHOLDER.findall(" ".join([*args, url or ""])))
-    for name in used - input_ids:
+    for name in (used | set(PLACEHOLDER.findall(instructions))) - input_ids:
         errors.append(f"{{{name}}} is used but no input declares it")
     for name in input_ids - used:
         errors.append(f"input {name!r} is never used in 'args' or 'url'")

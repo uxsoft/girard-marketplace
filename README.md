@@ -33,6 +33,7 @@ open the tab, so an entry merged here shows up without a Girard release.
 | <img src="mcp/stripe/icon.svg" width="20"> | [Stripe](mcp/stripe) | Remote | OAuth sign-in |
 | <img src="mcp/dokploy/icon.svg" width="20"> | [Dokploy](mcp/dokploy) | Local | Node.js, server URL, API key |
 | <img src="mcp/interactive-brokers/icon.svg" width="20"> | [Interactive Brokers](mcp/interactive-brokers) | Remote | OAuth sign-in |
+| <img src="mcp/zword/icon.svg" width="20"> | [Zword](mcp/zword) | Local | zword-mcp, store and samples folders |
 
 ## Plugins
 
@@ -88,6 +89,7 @@ mcp/<id>/
 | `oauth` | `http` only: the user signs in in the browser after adding it. |
 | `oauth_client_name` | `http` only: the client name Girard registers under, for servers that only accept known clients. |
 | `inputs` | Plain values asked for when adding, each `{id, label, description?, placeholder?}`. `{id}` in `args` or `url` is replaced with the value. |
+| `instructions` | Girard tells it to every agent given the server, so say when to reach for this server and what to prefer it over. The card shows it before the server is added, and offers an update to users who added the server before it changed. `{id}` is replaced with that input's value, as in `args`. |
 | `secrets` | Env vars (`stdio`) or headers (`http`), each `{name, label, description?, link?, prefix?, optional?}`. Girard stores them in the system keychain. `prefix` goes before what the user types, e.g. `"Bearer "`. An `optional` secret left empty is left out. |
 
 ## Adding a plugin

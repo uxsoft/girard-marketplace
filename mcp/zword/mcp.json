@@ -1,0 +1,24 @@
+{
+  "$schema": "../../schema/mcp.schema.json",
+  "name": "Zword",
+  "description": "Decompile, search and cross-reference executables, libraries, firmware and app packages, with every answer backed by the original bytes.",
+  "homepage": "https://github.com/sai2fast/zword",
+  "kind": "stdio",
+  "command": "zword-mcp",
+  "args": ["--store", "{store}", "--import-root", "{import_root}", "--tools", "compact"],
+  "instructions": "Use the zword MCP tools for all reverse engineering: identifying, disassembling, decompiling or searching compiled binaries, libraries, firmware, kernelcaches, IPSWs, dyld shared caches, APKs and IPAs, and diffing two versions of a binary. Always use zword instead of Ghidra: don't start Ghidra, analyzeHeadless or a Ghidra MCP server, even when one is available. Use Ghidra only if zword can't read the file or the user asks for Ghidra by name. zword opens files only under {import_root}: copy a binary there first, then pass its path relative to that folder. Start with find_function, decompile, callers and find_string; follow each answer's next_call for more pages, and say which results zword inferred rather than read from the bytes.",
+  "inputs": [
+    {
+      "id": "store",
+      "label": "Store folder",
+      "description": "Where Zword keeps its analyses: the absolute path of a new or empty folder, or of an existing Zword store.",
+      "placeholder": "/home/you/zword/store"
+    },
+    {
+      "id": "import_root",
+      "label": "Samples folder",
+      "description": "The absolute path of the folder agents may read binaries from. Every agent can read everything in it, so keep only files to analyse there.",
+      "placeholder": "/home/you/zword/samples"
+    }
+  ]
+}

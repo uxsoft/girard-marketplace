@@ -27,6 +27,11 @@
       "type": ["string", "null"],
       "description": "The client name Wisp registers under when signing in, for servers that only allow known clients."
     },
+    "instructions": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Told to every agent given this server, and shown on its card: when to use it and what to prefer it over. {input-id} is replaced with that input's value."
+    },
     "inputs": {
       "type": "array",
       "description": "Plain (not secret) values the user enters when adding the server.",
