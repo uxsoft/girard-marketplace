@@ -30,7 +30,7 @@
     "instructions": {
       "type": "string",
       "minLength": 1,
-      "description": "Told to every agent given this server, not shown on the card: when to use it and what to prefer it over. {input-id} is replaced with that input's value."
+      "description": "Told to every agent given this server, and shown on its card: when to use it and what to prefer it over. {input-id} is replaced with that input's value."
     },
     "inputs": {
       "type": "array",
