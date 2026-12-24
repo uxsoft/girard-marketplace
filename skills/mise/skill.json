@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/skill.schema.json",
+  "name": "mise",
+  "description": "Always use mise-en-place to install a project's tools and dependencies.",
+  "homepage": "https://mise.jdx.dev",
+  "source": "uxsoft/girard-marketplace",
+  "track": "branch",
+  "ref": "main",
+  "skills": [{ "path": "skills/mise/mise" }],
+  "requires": ["mise"]
+}
