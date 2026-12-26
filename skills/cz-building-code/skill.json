@@ -1,0 +1,11 @@
+{
+  "$schema": "../../schema/skill.schema.json",
+  "name": "Czech Building Code",
+  "description": "Answer Czech building questions with exact citations from current laws and the status of ČSN standards.",
+  "homepage": "https://e-sbirka.gov.cz",
+  "source": "uxsoft/girard-marketplace",
+  "track": "branch",
+  "ref": "main",
+  "skills": [{ "path": "skills/cz-building-code/cz-building-code" }],
+  "requires": ["python3"]
+}

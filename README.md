@@ -46,6 +46,7 @@ open the tab, so an entry merged here shows up without a Girard release.
 |---|---|---|---|
 | <img src="skills/archify/icon.svg" width="20"> | [Archify](skills/archify) | Releases | Node.js |
 | <img src="skills/mise/icon.svg" width="20"> | [mise](skills/mise) | Branch | mise |
+| <img src="skills/cz-building-code/icon.svg" width="20"> | [Czech Building Code](skills/cz-building-code) | Branch | Python 3 |
 
 ## Adding a server
 
