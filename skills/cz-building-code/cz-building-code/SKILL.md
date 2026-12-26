@@ -29,7 +29,8 @@ python3 scripts/csn.py show 86662                                    # details b
    assumption.
 2. **Find the rule.** `references/topics.md` maps topics to laws and sections. `references/values.md`
    lists common limits, to orient yourself. Read `references/legal-status.md` when a decree is reported
-   as repealed, or the case spans 1 January 2027.
+   as repealed, when proceedings started before 1 January 2027, or when the documentation was drawn up
+   before then: older wording can apply.
 3. **Fetch the section and read all of it**, including the exceptions and any annex it refers to. Use
    `--date` for the day that matters.
 4. **Look up each ČSN** you mention with `csn.py`: whether it is valid, its edition and amendments.

@@ -28,10 +28,21 @@ you can't tell, say so.
 The decrees still point to the building act's old numbering. For example, 146/2024 § 10 odst. 2 cites
 příloha 2 odst. 1 písm. q) for the small second dwelling, which is now písm. n).
 
-Other transition rules worth knowing, all in art. II:
+Which rules a project follows, from art. II of act 215/2026 Sb.:
 
-- **Point 32:** proceedings already running are finished under the new wording, with exceptions.
-- **Point 42:** documentation drawn up under the old rules can be used in applications for 3 years.
+- **Point 31, construction requirements:** the new ones apply from 1 January 2027. In permit
+  proceedings already running by then, meeting the old ones is enough if that is better for the builder.
+- **Point 32, procedure:** proceedings already running are finished under the new wording, unless
+  another point says otherwise.
+- **Point 42, older documentation:** documentation drawn up under the old rules can be submitted for 3
+  years, until the end of 2029. The building office reviews it under the old rules, but meeting the new
+  construction requirements is enough for the permit.
+
+## The change on 1 July 2026
+
+Decree 97/2026 Sb. amended decree 146/2024. If the documentation for the building permit was drawn up
+before 1 July 2026, the decree's earlier wording applies (97/2026 art. II). Fetch it with
+`--date 2026-06-30`. The values in `values.md` are from the later wording.
 
 ## Versions
 
