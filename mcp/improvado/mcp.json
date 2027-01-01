@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schema/mcp.schema.json",
+  "name": "Improvado MCP",
+  "description": "Query advertising, web analytics and CRM data connected to an Improvado workspace.",
+  "homepage": "https://improvado.io/docs-section-topic/improvado-mcp",
+  "kind": "http",
+  "url": "https://ai.improvado.io/experimental/agent/api/mcp-customer/v1/invoke/",
+  "oauth": true
+}
